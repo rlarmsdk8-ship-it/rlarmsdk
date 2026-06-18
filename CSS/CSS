@@ -1,0 +1,105 @@
+/* 모든 태그의 기본 여백을 없애고 크기 계산을 편하게 만들기 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 기본 폰트와 배경색 설정 */
+body {
+    font-family: sans-serif; /* 나중에 원하는 예쁜 폰트로 바꿔! */
+    background-color: #ffffff;
+    color: #333333;
+    line-height: 1.6;
+}
+body {
+    font-family: 'Pretendard', sans-serif; /* 폰트 변경! */
+    background-color: #ffffff;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* 보기 싫은 리스트 점이나 링크 밑줄 없애기 */
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+
+/* ... (기존 기본 설정 코드는 그대로 둬) ... */
+
+/* 헤더 전체 스타일 - 세련된 네이비 적용 */
+header {
+    width: 100%;
+    height: 70px;
+    background-color: #0A192F; /* 깊고 전문적인 느낌의 다크 네이비 */
+    color: #F8F9FA; /* 완전 흰색보다 눈이 편안한 오프화이트(Off-white) */
+    
+    /* Flexbox 배치 */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 50px; 
+}
+
+header nav ul {
+    display: flex;
+    gap: 30px;
+}
+
+/* 메뉴에 마우스 올렸을 때(hover) 색상 변하게 하기 */
+header nav ul li a:hover {
+    color: #64FFDA; /* 네이비와 완벽하게 어울리는 산뜻한 민트색 포인트! */
+    transition: color 0.3s ease;
+}
+
+/* 메인 배너(Hero) 섹션 세팅 */
+#hero {
+    /* 전체 화면 높이(100vh)에서 헤더 높이(70px)를 뺀 만큼 화면 꽉 채우기 */
+    height: calc(100vh - 70px);
+    background-color: #0A192F; /* 헤더와 똑같은 다크 네이비로 연결감 주기 */
+    color: #F8F9FA;
+    
+    /* Flexbox로 세로 중앙 정렬 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    padding: 0 50px; /* 헤더의 좌우 여백과 맞춤 */
+}
+
+/* 메인 타이틀 (크고 굵은 멋진 타이포그래피) */
+.hero-title {
+    font-size: 4.5rem; /* 글씨를 아주 크게! */
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+/* 강조하고 싶은 핵심 단어 (민트색 적용) */
+.hero-title span {
+    color: #64FFDA;
+}
+
+/* 서브 타이틀 (살짝 톤을 낮춰서 메인 타이틀을 더 돋보이게 함) */
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: #8892B0; /* 톤 다운된 회색빛 네이비 */
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+/* 멋진 버튼 스타일 */
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    color: #64FFDA;
+    border: 1px solid #64FFDA;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    width: fit-content; /* 글자 크기만큼만 버튼 너비 차지하기 */
+    transition: all 0.3s ease;
+}
+
+/* 버튼에 마우스 올렸을 때 부드러운 효과 */
+.btn:hover {
+    background-color: rgba(100, 255, 218, 0.1); /* 민트색을 투명하게 깔아줌 */
+}
+

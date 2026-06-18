@@ -1,0 +1,363 @@
+/* 기본 스타일 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
+    background-color: #0A192F;
+    color: #F8F9FA;
+    scroll-behavior: smooth;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 상단 네비게이션 바 */
+header {
+    background-color: #112240;
+    padding: 1rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: #64FFDA;
+}
+
+header ul {
+    display: flex;
+    gap: 1.5rem;
+}
+
+header a:hover {
+    color: #64FFDA;
+}
+
+/* 1. 메인 배너 영역 (오류 수정 및 정렬 최적화) */
+#hero {
+    padding: 140px 20px 80px 20px; 
+    background-color: #0A192F;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: auto; 
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* 프로필 이미지 정렬 수정 고정 */
+.hero-profile {
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+}
+
+.hero-profile img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #64FFDA;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    display: block;
+}
+
+.hero-content {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.hero-tagline {
+    font-size: 0.95rem;
+    color: #64FFDA;
+    margin-bottom: 8px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.hero-title span {
+    color: #64FFDA;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #8892B0;
+    margin-bottom: 22px;
+}
+
+/* 이력 박스 */
+.hero-history {
+    background-color: #112240;
+    padding: 20px 24px;
+    border-radius: 10px;
+    border-left: 4px solid #64FFDA;
+}
+
+.hero-history h3 {
+    font-size: 1.15rem;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.hero-history ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hero-history li {
+    font-size: 0.9rem;
+    color: #8892B0;
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* 반응형 스타일 */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+    .hero-content {
+        text-align: center;
+    }
+    .hero-history {
+        text-align: left;
+    }
+}
+
+/* 2. 비디오 및 3. 사진 섹션 공통 스타일 */
+#videos, #photography {
+    padding: 60px 20px; 
+    background-color: #ffffff; 
+    color: #0A192F; 
+}
+
+#photography {
+    background-color: #f8f9fa; 
+    border-top: 1px solid #e0e0e0;
+}
+
+#videos .section-title, #photography .section-title {
+    color: #0A192F; 
+    margin-bottom: 30px; 
+}
+
+.section-title {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.video-tabs, .photo-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.tab-btn, .photo-tab-btn {
+    background: none;
+    border: 2px solid #0A192F;
+    color: #0A192F;
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover, .photo-tab-btn:hover {
+    background-color: rgba(10, 25, 47, 0.05);
+}
+
+.tab-btn.active, .photo-tab-btn.active {
+    background-color: #0A192F;
+    color: #ffffff;
+}
+
+.video-grid, .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px; 
+    max-width: 1000px; 
+    margin: 0 auto;
+}
+
+.video-card {
+    background-color: #ffffff; 
+    border: 1px solid #e0e0e0; 
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: 250px; 
+    margin: 0 auto;
+    width: 100%;
+}
+
+.video-wrapper {
+    width: 100%;
+    height: 400px; 
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* 사진 그리드 카드 스타일 */
+.photo-card {
+    background-color: #ffffff; 
+    border: 1px solid #e0e0e0; 
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: 220px; 
+    margin: 0 auto;
+    width: 100%;
+}
+
+.photo-wrapper {
+    width: 100%;
+    height: 280px; 
+    background-color: #eaeaea;
+    overflow: hidden;
+}
+
+.photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: transform 0.3s ease;
+}
+
+.photo-card:hover .photo-wrapper img {
+    transform: scale(1.05);
+}
+
+.video-card.active-highlight, .photo-card.active-highlight {
+    border: 2px solid #0A192F; 
+    box-shadow: 0 10px 20px rgba(10, 25, 47, 0.12); 
+    transform: translateY(-4px); 
+    opacity: 1;
+}
+
+.video-card.inactive-dim, .photo-card.inactive-dim {
+    opacity: 0.85; 
+    transform: scale(0.99); 
+    border: 1px solid #e0e0e0; 
+}
+
+.instagram-stats {
+    display: flex;
+    gap: 12px;
+    padding: 12px 12px 0 12px;
+    font-size: 0.8rem;
+    color: #0A192F; 
+    font-weight: 700;
+}
+
+.instagram-stats span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.video-title, .photo-title {
+    font-size: 0.9rem; 
+    color: #0A192F; 
+    padding: 10px 12px 2px 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: bold;
+}
+
+.video-desc, .photo-desc {
+    font-size: 0.75rem;
+    color: #666666; 
+    padding: 0 12px 12px 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 4. About Me 영역 */
+#about {
+    padding: 80px 20px;
+    background-color: #112240;
+}
+
+.about-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #8892B0;
+}
+
+.about-skills h3 {
+    margin-bottom: 1rem;
+}
+
+.about-skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.about-skills li {
+    background-color: rgba(100, 255, 218, 0.1);
+    color: #64FFDA;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
